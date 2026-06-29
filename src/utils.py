@@ -19,7 +19,7 @@ def insert_session(db_path: Path, row: dict)->None:
     duration=int((datetime.strptime(row['end_time'],fmt)-datetime.strptime(row['start_time'],fmt)).total_seconds()/60)
     if duration<0: raise ValueError('end_time must be after start_time')
     row=dict(row); row['duration_min']=duration
-    cols=['date','start_time','end_time','duration_min','subject','technique','distractions','mood','caffeine_mg','productivity']
+    cols=['date','start_time','end_time','duration_min','subject','technique','mood','productivity']
     placeholders=','.join(['?']*len(cols))
-    sql=f"INSERT INTO study_sessions ({','.join(cols)}) VALUES ({placeholders})"
+    sql=f"INSERT INTO study_sessions_clean ({','.join(cols)}) VALUES ({placeholders})"
     execute(db_path, sql, tuple(row[c] for c in cols))
